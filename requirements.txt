@@ -1,0 +1,5 @@
+# Python dependencies for regenerating the figures with plots.ipynb
+pandas
+numpy
+matplotlib
+jupyter

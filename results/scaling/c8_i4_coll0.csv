@@ -1,0 +1,2 @@
+protocol,mode,concurrency,payload_size,total_messages,successful_messages,failed_messages,duration_secs,latency_p50_us,latency_p95_us,latency_p99_us,latency_min_us,latency_max_us,latency_mean_us,messages_per_sec,bytes_per_sec,total_bytes
+TAAS,push,10,100,20000,20000,0,4.141390333,585,1510,3273,140,40447,765.361599999999,4829.296055634561,35454732.39505917,146831886

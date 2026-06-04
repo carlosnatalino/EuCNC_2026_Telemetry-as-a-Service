@@ -1,0 +1,18 @@
+[package]
+name = "taas-common"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tonic.workspace = true
+prost.workspace = true
+prost-types.workspace = true
+tokio.workspace = true
+hdrhistogram.workspace = true
+csv.workspace = true
+serde.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+tonic-build.workspace = true

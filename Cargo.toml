@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+    "taas-common",
+    "gnmi-client",
+    "gnmi-server",
+    "taas-client",
+    "taas-server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+# gRPC and async runtime
+tonic = "0.12"
+prost = "0.13"
+prost-types = "0.13"
+tokio = { version = "1", features = ["full"] }
+
+# CLI and configuration
+clap = { version = "4", features = ["derive"] }
+
+# Metrics and output
+hdrhistogram = "7"
+csv = "1"
+serde = { version = "1", features = ["derive"] }
+
+# Utilities
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Build dependencies
+tonic-build = "0.12"

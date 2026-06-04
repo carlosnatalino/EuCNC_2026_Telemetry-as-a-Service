@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package taas;
+
+import "gnmi/gnmi.proto";
+
+// TelemetryData wraps notifications for push-based delivery
+message TelemetryData {
+    // Timestamp when data was collected (nanoseconds since epoch)
+    int64 collection_timestamp = 1;
+
+    // Source identifier (device/collector ID)
+    string source_id = 2;
+
+    // The actual telemetry notifications (reusing gNMI types)
+    repeated gnmi.Notification notification = 3;
+
+    // Sequence number for ordering/deduplication
+    uint64 sequence_number = 4;
+}
+
+// SendResponse acknowledges receipt of telemetry data
+message SendResponse {
+    bool success = 1;
+    string message = 2;
+    uint64 received_sequence = 3;
+}
+
+// TAAS service - push-based (client sends data to server)
+service TAAS {
+    rpc Send(TelemetryData) returns (SendResponse);
+}

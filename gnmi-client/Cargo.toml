@@ -1,0 +1,18 @@
+[package]
+name = "gnmi-client"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "gnmi_client"
+path = "src/main.rs"
+
+[dependencies]
+taas-common = { path = "../taas-common" }
+tonic.workspace = true
+prost.workspace = true
+tokio.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

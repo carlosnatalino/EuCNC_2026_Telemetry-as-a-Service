@@ -1,0 +1,18 @@
+[package]
+name = "taas-server"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "taas_server"
+path = "src/main.rs"
+
+[dependencies]
+taas-common = { path = "../taas-common" }
+tonic.workspace = true
+prost.workspace = true
+tokio.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

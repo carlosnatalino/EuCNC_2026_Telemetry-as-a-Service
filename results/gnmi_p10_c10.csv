@@ -1,0 +1,2 @@
+protocol,mode,concurrency,payload_size,total_messages,successful_messages,failed_messages,duration_secs,latency_p50_us,latency_p95_us,latency_p99_us,latency_min_us,latency_max_us,latency_mean_us,messages_per_sec,bytes_per_sec,total_bytes
+gNMI,pull,10,10,50000,50000,0,1.8328140419999999,337,481,557,45,2769,341.2866799999997,27280.454456491992,20760425.84139041,38050000

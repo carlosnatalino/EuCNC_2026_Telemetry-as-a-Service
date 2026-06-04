@@ -1,0 +1,60 @@
+# Schema reference: https://citation-file-format.github.io/
+# TODO: fill in the page range and DOI in preferred-citation once published.
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite the associated paper."
+title: "Telemetry-as-a-Service (TaaS) — reference implementation"
+type: software
+authors:
+  - family-names: Natalino
+    given-names: Carlos
+    affiliation: "Chalmers University of Technology, Sweden"
+  - family-names: Kaeval
+    given-names: Kaida
+    affiliation: "Tallinn University of Technology, Estonia"
+  - family-names: Kerm
+    given-names: Hendrik Johann
+    affiliation: "Tallinn University of Technology, Estonia"
+  - family-names: Järvelill
+    given-names: Torm
+    affiliation: "Tallinn University of Technology, Estonia"
+  - family-names: Mueller
+    given-names: Jasper
+    affiliation: "Adtran, Sweden"
+  - family-names: Monti
+    given-names: Paolo
+    affiliation: "Chalmers University of Technology, Sweden"
+license: MIT
+repository-code: "TODO: public repository URL"
+version: "0.1.0"
+# date-released: TODO  # YYYY-MM-DD
+
+preferred-citation:
+  type: conference-paper
+  title: "Telemetry-as-a-Service: Decoupling Collection from Injection for Scalable Network Monitoring"
+  authors:
+    - family-names: Natalino
+      given-names: Carlos
+      affiliation: "Chalmers University of Technology, Sweden"
+    - family-names: Kaeval
+      given-names: Kaida
+      affiliation: "Tallinn University of Technology, Estonia"
+    - family-names: Kerm
+      given-names: Hendrik Johann
+      affiliation: "Tallinn University of Technology, Estonia"
+    - family-names: Järvelill
+      given-names: Torm
+      affiliation: "Tallinn University of Technology, Estonia"
+    - family-names: Mueller
+      given-names: Jasper
+      affiliation: "Adtran, Sweden"
+    - family-names: Monti
+      given-names: Paolo
+      affiliation: "Chalmers University of Technology, Sweden"
+  collection-title: "Proceedings of the European Conference on Networks and Communications (EuCNC)"
+  conference:
+    name: "European Conference on Networks and Communications (EuCNC)"
+  year: 2026
+  month: 6
+  # start: TODO   # first page
+  # end: TODO     # last page
+  # doi: "TODO"

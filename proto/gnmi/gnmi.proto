@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package gnmi;
+
+// Path represents a datastore path
+message Path {
+    repeated string element = 1 [deprecated = true];
+    string origin = 2;
+    repeated PathElem elem = 3;
+    string target = 4;
+}
+
+message PathElem {
+    string name = 1;
+    map<string, string> key = 2;
+}
+
+// TypedValue for carrying various data types
+message TypedValue {
+    oneof value {
+        string string_val = 1;
+        int64 int_val = 2;
+        uint64 uint_val = 3;
+        bool bool_val = 4;
+        bytes bytes_val = 5;
+        float float_val = 6;
+        double double_val = 14;
+        bytes json_val = 10;
+        bytes json_ietf_val = 11;
+        string ascii_val = 12;
+        bytes proto_bytes = 13;
+    }
+}
+
+message Update {
+    Path path = 1;
+    TypedValue val = 3;
+    uint32 duplicates = 4;
+}
+
+message Notification {
+    int64 timestamp = 1;
+    Path prefix = 2;
+    repeated Update update = 4;
+    repeated Path delete = 5;
+    bool atomic = 6;
+}
+
+enum Encoding {
+    JSON = 0;
+    BYTES = 1;
+    PROTO = 2;
+    ASCII = 3;
+    JSON_IETF = 4;
+}
+
+message GetRequest {
+    Path prefix = 1;
+    repeated Path path = 2;
+    enum DataType {
+        ALL = 0;
+        CONFIG = 1;
+        STATE = 2;
+        OPERATIONAL = 3;
+    }
+    DataType type = 3;
+    Encoding encoding = 5;
+}
+
+message GetResponse {
+    repeated Notification notification = 1;
+}
+
+// gNMI service - pull-based (client requests data from server)
+service gNMI {
+    rpc Get(GetRequest) returns (GetResponse);
+}
